@@ -5,48 +5,35 @@ description: "三易 SANYI change-contract system for agent architectures. Use w
 
 # SANYI (三易) — change contracts for agent architectures
 
-## Philosophy (read once, then enforce)
+## Core model (operational summary)
 
-The Three Changes (三易) framework from the I Ching sorts every component of a
-system into one of three layers:
+SANYI is a **change-contract** system: it sorts every component into one of
+three change layers, records the assignment in `SANYI.md` at the repo root, and
+reports **cross-layer violations** on each diff — the decay dimension single-PR
+review cannot see. The three layers:
 
-- **变易 Bianyi (the ever-changing)** 
-  > 穷则变，变则通，通则久。-- "When things reach their limit, they transform; through transformation they find passage; through passage they endure."
+- **变易 Bianyi (the ever-changing)** — must be cheap to change: prompts,
+  thresholds, routing rules, flags. Their values live only in the config/prompt
+  layer; hardcoding one elsewhere is BN-1.
+- **简易 Jianyi (the simple)** — must stay simple: state schemas, interfaces,
+  tool schemas, and the execution graph. Unjustified, unbounded complexity is
+  debt against a `budget` (JY-1/2/3).
+- **不易 Buyi (the invariant)** — must never change without the highest review:
+  safety, compliance, escalation fallbacks. Never bypassable via config / env /
+  flag (BY-1/2/3). Admission test: violating it causes a security, legal,
+  financial, or trust failure.
 
-  must be easy to change: prompts,
-  policy thresholds, routing rules, flags. Changing them must not require a
-  deploy.
-- **简易 Jianyi (the simple)** 
-  > 夫易简而天下之理得矣。 -- "The Changes are simple, yet through them the principles of the world are understood."
-
-  must stay simple: state schemas, agent
-  interfaces, tool schemas. Every added field is debt against an explicit
-  entropy budget.
-- **不易 Buyi (the invariant)** 
-  > 万变不离其宗。 -- "Amidst myriad changes, the root remains."
-
-  must never change without the highest
-  review: safety constraints, compliance guarantees, escalation fallbacks.
-  Never bypassable via config, env, or flag.
-
-Architecture decays when the layers blur: invariants made configurable,
-changeable things hardcoded, simple things accreting complexity. SANYI makes
-the layers explicit — a contract file (`SANYI.md` at the target repo root) —
-and enforceable: a reviewer that reads diffs against the contract and reports
-**cross-layer violations**, the dimension single-PR review structurally cannot
-see.
-
-At root this is a **change-authority** system: not "is this code correct?" but
-"who is allowed to change what, and did this diff move a boundary?" The SANYI
-layers are the cognitive model; the enforceable core is _architecture as a
-change contract_. The layers can also evolve on purpose — recorded in
-`## Migrations` — which is the point that the layers themselves move
-(变中有不变); only silent moves are violations.
+Layers may also **evolve on purpose**, recorded in `## Migrations`; only silent
+moves are violations (MG-1).
 
 > **First Law of agent SANYI:** LLMs are probabilistic, so a constraint
 > implemented only in a prompt is soft. A Buyi invariant MUST have a
 > deterministic code-layer implementation; a declared invariant that is
 > prompt-only is violation **BY-4**.
+
+The full rationale, I Ching grounding, and worked examples live in
+`README.md` (human-facing) — this file is the operational spec the skill
+executes.
 
 ## Mode dispatch
 
@@ -114,7 +101,7 @@ range to review) — plus `SANYI.md`.
 | Anomalous single-PR growth within budget (≥3 fields/edges)    | JY-2 | warning  | report + update `current`                                                              | unchanged                                      |
 | Unbounded escape hatch (`dict`/`Any`/`**kwargs` hides growth) | JY-3 | warning  | report                                                                                 | unchanged                                      |
 | Bianyi value hardcoded outside its layer                      | BN-1 | info     | report                                                                                 | **auto-fix: relocate to config/prompts layer** |
-| Unrecorded layer migration (no `## Migrations` record)              | MG-1 | notice   | report + offer to record the migration                                                 | unchanged                                      |
+| Unrecorded layer migration (no `## Migrations` record)        | MG-1 | notice   | report + offer to record the migration                                                 | unchanged                                      |
 | Changed file matches no entry                                 | UN-1 | notice   | report                                                                                 | unchanged                                      |
 | Entry paths match no file                                     | UN-2 | notice   | report                                                                                 | unchanged                                      |
 

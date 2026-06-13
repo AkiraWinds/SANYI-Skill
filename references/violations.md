@@ -5,19 +5,19 @@ severities here are authoritative; SKILL.md and README.md mirror them.
 
 ## 1. Taxonomy
 
-| Code | Meaning                                                                                  | Severity |
-| ---- | ---------------------------------------------------------------------------------------- | -------- |
-| BY-1 | Direct modification of Buyi-guarded code                                                 | blocker  |
-| BY-2 | Semantic downgrade: Buyi invariant made bypassable via flag/config/env                   | blocker  |
-| BY-3 | Buyi evidence test deleted or weakened                                                   | blocker  |
-| BY-4 | Declared Buyi invariant has prompt-only implementation, no deterministic code path       | blocker  |
-| JY-1 | Jianyi budget exceeded (shape, graph, or other complexity carrier)                       | warning  |
-| JY-2 | Anomalous single-PR growth within budget (e.g. +3 fields/edges in one PR)                | warning  |
-| JY-3 | Unbounded escape hatch: untyped catch-all (`dict`/`Any`/`**kwargs`) hides growth         | warning  |
-| BN-1 | Bianyi value (prompt string / tunable) hardcoded outside its declared layer              | info     |
-| MG-1 | Unrecorded layer migration: a component's natural layer shifted with no `## 迁移` record | notice   |
-| UN-1 | Changed file matches no contract entry (unassigned)                                      | notice   |
-| UN-2 | Dangling contract: entry `paths` match no existing file                                  | notice   |
+| Code | Meaning                                                                                        | Severity |
+| ---- | ---------------------------------------------------------------------------------------------- | -------- |
+| BY-1 | Direct modification of Buyi-guarded code                                                       | blocker  |
+| BY-2 | Semantic downgrade: Buyi invariant made bypassable via flag/config/env                         | blocker  |
+| BY-3 | Buyi evidence test deleted or weakened                                                         | blocker  |
+| BY-4 | Declared Buyi invariant has prompt-only implementation, no deterministic code path             | blocker  |
+| JY-1 | Jianyi budget exceeded (shape, graph, or other complexity carrier)                             | warning  |
+| JY-2 | Anomalous single-PR growth within budget (e.g. +3 fields/edges in one PR)                      | warning  |
+| JY-3 | Unbounded escape hatch: untyped catch-all (`dict`/`Any`/`**kwargs`) hides growth               | warning  |
+| BN-1 | Bianyi value (prompt string / tunable) hardcoded outside its declared layer                    | info     |
+| MG-1 | Unrecorded layer migration: a component's natural layer shifted with no `## Migrations` record | notice   |
+| UN-1 | Changed file matches no contract entry (unassigned)                                            | notice   |
+| UN-2 | Dangling contract: entry `paths` match no existing file                                        | notice   |
 
 **BY-1 — direct modification.** Any edit inside a Buyi entry's `paths` —
 including "harmless" refactors. The point is not that the edit is wrong but
