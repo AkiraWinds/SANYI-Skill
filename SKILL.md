@@ -48,17 +48,21 @@ executes.
 If `review` or `audit` is requested and the target repo has no `SANYI.md`,
 offer to run `init` first.
 
+## References — load on demand
+
+| File                            | Read when                                                                                                                | Used by                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `references/contract-spec.md`   | before writing or parsing any `SANYI.md`                                                                                 | all modes                           |
+| `references/violations.md`      | before emitting any finding or report — violation codes, severities, and the report template live here; use them exactly | review, audit, init's closing audit |
+| `references/interview-guide.md` | drafting and classifying components during an interview                                                                  | init only                           |
+
 ## Shared rules (all modes)
 
-1. Read `references/contract-spec.md` before writing or parsing any
-   `SANYI.md`.
-2. Violation codes, severities, and the report format come from
-   `references/violations.md`. Use them exactly.
-3. **Debt baseline**: report only NEW violations. Anything recorded in
+1. **Debt baseline**: report only NEW violations. Anything recorded in
    `## Debt` is known and is not re-reported.
-4. **Dangling detection**: an entry whose `paths` match no existing file is
+2. **Dangling detection**: an entry whose `paths` match no existing file is
    reported as UN-2 — never silently skipped.
-5. `## Pending` entries are enforced at the strictest level (as Buyi).
+3. `## Pending` entries are enforced at the strictest level (as Buyi).
 
 ## Mode: init
 
@@ -147,5 +151,5 @@ init step 5. Priority order:
    record.
 5. **Hygiene** — UN-2 dangling entries; major components with no entry (UN-1).
 
-Output: report (audit variant of the template); offer to write/update
-`## Debt`.
+Output: report (audit variant of the `references/violations.md` template);
+offer to write/update `## Debt`.
