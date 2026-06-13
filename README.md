@@ -24,6 +24,17 @@ also not the product. The product is the contract.
 | **简易 Jianyi** (the simple)        | State schemas, interfaces, tool schemas, **and the execution graph itself** | Unjustified, unbounded complexity is **debt against an explicit budget** — measured across shape, escape hatches, and control flow | A perfect schema wrapping a hellish graph; or four fields quietly dumped into one `metadata: dict` |
 | **不易 Buyi** (the invariant)       | Safety constraints, compliance guarantees, escalation fallbacks             | **Never changes without the highest review; never bypassable** via config, env, or flag                                            | A "harmless" environment variable that can switch off a safety check                               |
 
+Each layer has a line from the I Ching behind it — the source the names come
+from:
+
+- **变易**: 穷则变，变则通，通则久 — _"When things reach their limit they
+  transform; through transformation they find passage; through passage they
+  endure."_ Change is how a system survives.
+- **简易**: 夫易简而天下之理得矣 — _"Through simplicity, the principles of the
+  world are grasped."_ Simplicity is what keeps a system understandable.
+- **不易**: 万变不离其宗 — _"Amidst myriad changes, the root remains."_ Some
+  things must hold for any of the rest to mean anything.
+
 ## Why architecture decays
 
 Most architectural rot is **layer confusion**: what should be invariant gets

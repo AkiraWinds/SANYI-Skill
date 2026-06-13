@@ -25,7 +25,10 @@ last-audit: YYYY-MM-DD # refreshed by every audit run
 
 ## The six sections
 
-Section names are exact and always carry both the Chinese term and the pinyin:
+Section names are exact. The three **layer** sections keep the Chinese term
+plus pinyin (`## 不易 Buyi`, `## 简易 Jianyi`, `## 变易 Bianyi`); the three
+**bookkeeping** sections are plain English (`## Migrations`, `## Pending`,
+`## Debt`). Match them verbatim — they are the parser's anchors.
 
 ### `## 不易 Buyi`
 
