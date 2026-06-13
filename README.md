@@ -10,7 +10,7 @@ The real question it answers is not "is this code correct?" but **"who is
 allowed to change what, and did this diff quietly move a boundary?"** — a
 _change-authority_ problem that sits closer to architecture governance and
 platform engineering than to linting. The three-layer model is borrowed from
-the Three Changes (三易) framework of the I Ching (易经): it is the **cognitive
+the SANYI (三易) framework of the I Ching (易经): it is the **cognitive
 layer** — a sticky, memorable way to name the distinction — while the
 enforceable core is _architecture as a change contract_. The philosophy
 generated the insight and makes it teachable; it is not decoration, but it is
@@ -140,7 +140,7 @@ The full violation taxonomy (BY-1…4, JY-1…3, BN-1, MG-1, UN-1…2) lives in
 [references/violations.md](references/violations.md); the contract format in
 [references/contract-spec.md](references/contract-spec.md).
 
-## Layers evolve — the 易经 part
+## Layers evolve — the I Ching part
 
 A classification system would sort components once and freeze them. The I Ching
 is not that: 变中有不变, 不变中有变 — the layers themselves move. A prompt that
@@ -195,14 +195,3 @@ cd your-agent-repo
 /sanyi review --fix  # same, plus auto-relocation of hardcoded changeables
 /sanyi audit         # quarterly, or after a big refactor
 ```
-
-## Relationship to sibling ideas
-
-SANYI complements a 正名 Zhengming ("rectification of names") linter: Zhengming
-governs **names vs reality**, SANYI governs **change vs invariance** — the two
-axes are orthogonal and can coexist in one review pipeline. The framework also
-maps cleanly onto golden-path governance: deviation from a platform team's
-Bianyi choices is free, from Jianyi needs a written justification, from Buyi
-needs an architecture-board decision. Remove the three-layer semantics and
-SANYI degrades into a generic linter — the philosophy here is mechanism, not
-decoration.
